@@ -1,0 +1,83 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mobile_hr_expense
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20260908\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-06 08:32+0000\n"
+"PO-Revision-Date: 2026-10-06 08:32+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: mobile_hr_expense
+#: model:ir.model,name:mobile_hr_expense.model_hr_expense_sheet
+msgid "Expense Report"
+msgstr "Báo cáo chi phí"
+
+#. module: mobile_hr_expense
+#. odoo-python
+#: code:addons/mobile_hr_expense/models/mobile_expense_service.py:0
+#, python-format
+msgid "Expense report approved"
+msgstr "Báo cáo chi phí đã được duyệt"
+
+#. module: mobile_hr_expense
+#. odoo-python
+#: code:addons/mobile_hr_expense/models/mobile_expense_service.py:0
+#, python-format
+msgid "Expense report refused"
+msgstr "Báo cáo chi phí bị từ chối"
+
+#. module: mobile_hr_expense
+#. odoo-python
+#: code:addons/mobile_hr_expense/models/mobile_expense_service.py:0
+#, python-format
+msgid "Expense submitted for approval."
+msgstr "Đã gửi khoản chi để duyệt."
+
+#. module: mobile_hr_expense
+#: model:ir.model,name:mobile_hr_expense.model_mobile_api
+msgid "Mobile API"
+msgstr "Mobile API"
+
+#. module: mobile_hr_expense
+#: model:ir.model,name:mobile_hr_expense.model_mobile_expense_report_service
+msgid "Mobile Expense Report Service"
+msgstr "Dịch vụ báo cáo chi phí di động"
+
+#. module: mobile_hr_expense
+#: model:ir.model,name:mobile_hr_expense.model_mobile_expense_service
+msgid "Mobile Expense Service"
+msgstr "Dịch vụ chi phí di động"
+
+#. module: mobile_hr_expense
+#. odoo-python
+#: code:addons/mobile_hr_expense/models/mobile_expense_service.py:0
+#, python-format
+msgid "Submit for approval"
+msgstr "Gửi duyệt"
+
+#. module: mobile_hr_expense
+#. odoo-python
+#: code:addons/mobile_hr_expense/models/mobile_expense_service.py:0
+msgid "Expense approved"
+msgstr "Khoản chi đã được duyệt"
+
+#. module: mobile_hr_expense
+#. odoo-python
+#: code:addons/mobile_hr_expense/models/mobile_expense_service.py:0
+msgid "Expense refused"
+msgstr "Khoản chi bị từ chối"
+
+#. module: mobile_hr_expense
+#. odoo-python
+#: code:addons/mobile_hr_expense/models/mobile_dashboard.py:0
+#, python-format
+msgid "Expenses to approve"
+msgstr "Chi phí chờ duyệt"
