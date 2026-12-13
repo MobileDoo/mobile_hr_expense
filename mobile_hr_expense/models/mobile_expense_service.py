@@ -22,6 +22,7 @@ class MobileExpenseService(models.AbstractModel):
     _mobile_feature = 'expense'
     _mobile_create_capability = 'submit'
     _mobile_scope_capabilities = {'mine': 'submit', 'to_approve': 'approve'}
+    _mobile_approve_buttons = ('action_approve_expense_sheets', 'action_approve')
     _mobile_core_field_names = [
         'name',
         'product_id',

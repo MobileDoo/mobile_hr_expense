@@ -1,0 +1,38 @@
+<section class="container" style="max-width:960px;font-family:Arial,Helvetica,sans-serif;color:#1f2937">
+<div style="text-align:center;margin:24px 0">
+<img src="banner.png" alt="Mobile Expenses" style="max-width:100%;border-radius:12px"/>
+</div>
+<p class="lead">Expenses with receipt photos and expense report approval in the MobileDoo app.</p>
+<p>Odoo 19 addon of <a href="https://github.com/MobileDoo" target="_blank">MobileDoo</a> (<code>mobile_hr_expense</code>).</p>
+<h3 style="color:#4f46e5;margin-top:32px">Overview</h3>
+<p>Expenses in the MobileDoo app: photograph a receipt, fill the expense, send it for approval, and approve or refuse from the phone. It works through the real <code>hr.expense</code> form and buttons, so company rules and custom fields apply.</p>
+<h3 style="color:#4f46e5;margin-top:32px">Features</h3>
+<ul><li>Create an expense from a receipt photo (attached through <code>attachment/add</code>) and complete it in the server-computed form.</li><li>One-tap <strong>Submit for approval</strong> (<code>mobile:submit</code>).</li><li>Approvers get a dedicated list and approve or refuse with Odoo's own buttons and wizards.</li><li>Push to the employee when their expense is decided; approvers are notified through the activity push of the core.</li><li>Management overview card <code>expense_to_approve</code>.</li></ul>
+<h4 style="margin-top:20px">Expenses without reports (Odoo 19)</h4>
+<p>Odoo 19 no longer has expense reports: each expense is submitted with Odoo's own <em>Submit</em> button and approved or refused one by one. The service <code>expense</code> therefore also offers the scope <code>to_approve</code>, there is no <code>expense_report</code> service, and <code>access.expense.reports</code> is <code>false</code> so the app opens the right list.</p>
+<h3 style="color:#4f46e5;margin-top:32px">Requirements</h3>
+<table class="table table-sm table-bordered" style="font-size:14px"><tbody><tr><td>Odoo</td><td>19.0 (Community or Enterprise)</td></tr><tr><td>Odoo modules</td><td><code>hr_expense</code></td></tr><tr><td>MobileDoo addons</td><td><a href="https://github.com/MobileDoo/mobile_connector/tree/19.0" target="_blank"><code>mobile_connector</code></a> (same branch)</td></tr><tr><td>Client</td><td>the <a href="https://github.com/MobileDoo" target="_blank">MobileDoo</a> app for Android and iPhone</td></tr></tbody></table>
+<p>This branch targets <strong>Odoo 19</strong> only; use the branch of your Odoo version.</p>
+<h3 style="color:#4f46e5;margin-top:32px">Installation</h3>
+<pre style="background:#f6f8fa;padding:12px;border-radius:6px;font-size:13px;overflow:auto"><code>git clone --branch 19.0 https://github.com/MobileDoo/mobile_hr_expense.git
+git clone --branch 19.0 https://github.com/MobileDoo/mobile_connector.git
+# add the cloned folders to addons_path in odoo.conf, then:
+odoo -d &lt;database&gt; -i mobile_hr_expense --stop-after-init</code></pre>
+<p>The addon is the <code>mobile_hr_expense/</code> folder at the root of the repository, so the repository folder itself can go on <code>addons_path</code>.</p>
+<p><code>auto_install</code> is set: Odoo installs <code>mobile_hr_expense</code> by itself as soon as all its dependencies are installed, so putting the folders on <code>addons_path</code> and updating the Apps list is enough.</p>
+<p>To upgrade after pulling a newer version: <code>odoo -d &lt;database&gt; -u mobile_hr_expense --stop-after-init</code>.</p>
+<h3 style="color:#4f46e5;margin-top:32px">How it works</h3>
+<table class="table table-sm table-bordered" style="font-size:14px"><thead><tr><th>Piece</th><th>Technical detail</th></tr></thead><tbody><tr><td>Record service</td><td><code>expense</code> on <code>hr.expense</code>: scope <code>mine</code> (capability <code>submit</code>) and <code>to_approve</code> (<code>approve</code>)</td></tr><tr><td>Services</td><td><code>mobile.expense.service</code>; extends <code>hr.expense</code>, <code>mobile.api</code>, <code>mobile.dashboard.service</code>, <code>mobile.record.service</code></td></tr><tr><td>Routes</td><td>Generic: <code>/records/expense/{list,spec,onchange,save,action,name_search,attachment/add}</code></td></tr></tbody></table>
+<h4 style="margin-top:20px">Capabilities</h4>
+<table class="table table-sm table-bordered" style="font-size:14px"><thead><tr><th>Capability</th><th>Granted when</th></tr></thead><tbody><tr><td><code>submit</code></td><td>the user has a linked employee and may create <code>hr.expense</code></td></tr><tr><td><code>approve</code></td><td>member of <code>hr_expense.group_hr_expense_team_approver</code> (also unlocks the management overview)</td></tr></tbody></table>
+<h3 style="color:#4f46e5;margin-top:32px">Security</h3>
+<p>No groups, ACLs or data are added. Visibility and rights are those of <code>hr.expense</code> for the signed-in user; the routes answer <code>403 feature_denied</code> without the capability.</p>
+<h3 style="color:#4f46e5;margin-top:32px">Extending</h3>
+<p>Override <code>_mobile_buttons(record, buttons)</code> to hide or rename a button for mobile only (and <code>_mobile_run_button</code> for a <code>type: "mobile"</code> button), <code>_mobile_new_context()</code> for defaults of a new expense, or add fields through <code>_mobile_extra_fields</code>.</p>
+<h3 style="color:#4f46e5;margin-top:32px">The MobileDoo app</h3>
+<p>This addon is the Odoo 19 side of <strong>MobileDoo</strong>, a native app for Android and iPhone that connects to your own Odoo
+server (Community or Enterprise). Install <code>mobile_connector</code> and the addons of the features you use, then open the app and enter
+your server address.</p>
+<p>Website and help: <a href="https://mobiledoo.pages.dev/" target="_blank">https://mobiledoo.pages.dev/</a> · Source code:
+<a href="https://github.com/MobileDoo/mobile_hr_expense/tree/19.0" target="_blank">github.com/MobileDoo/mobile_hr_expense</a></p>
+</section>
